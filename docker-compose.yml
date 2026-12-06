@@ -1,0 +1,40 @@
+# version de docker compose
+version: '3.8'
+
+services:
+  # servicio del frontend (nginx)
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80" # mapea el puerto 8080 del compu al 80 del contenedor
+    environment:
+      - API_URL=http://api:5000 # variable de entorno para conectar con la api
+    networks:
+      - red_interna
+    depends_on:
+      api:
+        condition: service_healthy # el frontend espera a que la api este lista
+    restart: always # si falla, se reinicia solo
+
+    # servicio de la api (python flask)
+
+  api:
+    build: ./api
+    expose:
+      - "5000" # solo se expone en la red interna, no pa afuera
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - red_interna
+    restart: always
+    # healthcheck para ver si la api esta viva
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# configuracion de la red propia
+networks:
+  red_interna:
+    driver: bridge

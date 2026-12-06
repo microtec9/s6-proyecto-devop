@@ -1,0 +1,44 @@
+name: CI Pipeline - DevOps
+
+# se activa al hacer push o pull request en la rama main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. checkout para descargar el codigo
+    - name: Checkout del codigo
+      uses: actions/checkout@v4
+
+    # 2. validacion de la configuracion de docker compose
+    - name: Validar sintaxis de docker-compose
+      run: docker compose -f docker-compose.yml config
+
+    # 3. build para construir las imagenes
+    - name: Construir imagenes de Docker
+      run: docker compose build
+
+    # 4. test levantando servicios y probando endpoints
+    - name: ejecutar pruebas de la API
+      run: |
+        docker compose up -d
+        echo "Esperando a que la API inicie..."
+        sleep 10
+        # prueba del endpoint /health
+        curl -f http://localhost:5000/health || exit 1
+        # prueba del endpoint contextual /api/documentos
+        curl -f http://localhost:5000/api/documentos || exit 1
+        docker compose down
+
+    # 5. deploy simulado
+    - name: Deploy Simulado
+      run: |
+        echo "Simulando despliegue..."
+        echo "El comando de despliegue seria: docker compose up -d --build"
+        echo "Entorno simulado desplegado con exito."

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Documentos</title>
+</head>
+<body>
+    <h1>Catálogo de Documentos - Unidad Administrativa</h1>
+    
+    <!-- aqui se va a mostrar si la API está funcionando o no -->
+    <p id="estado">Comprobando estado del servicio...</p>
+    
+    <button onclick="cargar()">Ver Documentos</button>
+    
+    <!-- aqui se cargara la lista de documentos -->
+    <ul id="lista"></ul>
+
+    <script>
+        // variable con la ruta de la API, usamos 'api' por el nombre del servicio en Docker Compose
+        const url = 'http://api:5000';
+
+        // 1. consultamos el /health para ver si el servicio responde
+        fetch(url + '/health')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('estado').innerText = 'Estado del servicio: ' + data.status;
+            })
+            .catch(() => {
+                // si falla, mostramos este mensaje
+                document.getElementById('estado').innerText = 'Error al conectar con la API';
+            });
+
+        // 2. funcion para traer los documentos cuando aprietan el boton
+        function cargar() {
+            fetch(url + '/api/documentos')
+                .then(res => res.json())
+                .then(data => {
+                    let lista = document.getElementById('lista');
+                    lista.innerHTML = ''; // limpiamos la lista antes de cargar
+                    
+                    // recorremos el arreglo de documentos que nos devuelve la API
+                    for (let i = 0; i < data.datos.length; i++) {
+                        let item = document.createElement('li');
+                        item.innerText = data.datos[i].nombre + ' - ' + data.datos[i].categoria;
+                        lista.appendChild(item);
+                    }
+                });
+        }
+    </script>
+</body>
+</html>
