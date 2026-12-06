@@ -16,8 +16,7 @@ services:
         condition: service_healthy # el frontend espera a que la api este lista
     restart: always # si falla, se reinicia solo
 
-    # servicio de la api (python flask)
-
+  # servicio de la api (python flask)
   api:
     build: ./api
     expose:
@@ -29,7 +28,7 @@ services:
     restart: always
     # healthcheck para ver si la api esta viva
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 30s
       timeout: 10s
       retries: 3
