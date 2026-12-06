@@ -14,7 +14,7 @@ jobs:
     steps:
     # 1. descargar el codigo
     - name: Checkout del codigo
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     # 2. revisar que el compose este bien escrito
     - name: Validar sintaxis de docker-compose
