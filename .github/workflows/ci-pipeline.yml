@@ -30,10 +30,10 @@ jobs:
         docker compose up -d
         echo "esperando que levante la api..."
         sleep 10
-        # probamos el /health entrando al contenedor directo
-        docker compose exec -T api curl -f http://localhost:5000/health
-        # probamos el /api/documentos tambien
-        docker compose exec -T api curl -f http://localhost:5000/api/documentos
+        # probamos el /health con python
+        docker compose exec -T api python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"
+        # probamos el /api/documentos con python
+        docker compose exec -T api python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/documentos')"
         docker compose down
 
     # 5. simular el deploy
