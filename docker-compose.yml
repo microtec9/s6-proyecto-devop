@@ -6,7 +6,7 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "8080:80" # mapea el puerto 8080 del compu al 80 del contenedor
+      - "8080:80x" # GENERANDO ERROR A PROPOSITO PARA PROBAR EL PIPELINE
     environment:
       - API_URL=http://api:5000 # variable de entorno para conectar con la api
     networks:
