@@ -6,27 +6,28 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "8080:80" # corregido el error de mapeo de puertos
+      - "8080:80"
     environment:
-      - API_URL=http://api:5000 # variable de entorno para conectar con la api
+      - API_URL=http://api:5000
     networks:
       - red_interna
     depends_on:
       api:
-        condition: service_healthy # el frontend espera a que la api este lista
-    restart: always # si falla, se reinicia solo
+        condition: service_healthy
+    restart: always
 
   # servicio de la api (python flask)
   api:
     build: ./api
+    ports:
+      - "5000:5000"
     expose:
-      - "5000" # solo se expone en la red interna, no pa afuera
+      - "5000"
     environment:
       - FLASK_ENV=development
     networks:
       - red_interna
     restart: always
-    # healthcheck para ver si la api esta viva
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 30s

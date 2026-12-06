@@ -1,7 +1,9 @@
 #pregunta 2 / Semana 6
 from flask import Flask, jsonify
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app) # habilitamos CORS para que el navegador no bloquee la conexion
 
 # Endpoint de estado del servicio (healthcheck)
 @app.route('/health', methods=['GET'])

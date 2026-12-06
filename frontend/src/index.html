@@ -17,8 +17,7 @@
 
     <script>
         // variable con la ruta de la API, usamos 'api' por el nombre del servicio en Docker Compose
-        const url = 'http://api:5000';
-
+        const url = 'http://localhost:5000';
         // 1. consultamos el /health para ver si el servicio responde
         fetch(url + '/health')
             .then(res => res.json())
